@@ -4,70 +4,143 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Uyayi sa Baybay | High Performance Service</title>
+    <title>Uyayi sa Baybay</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        cosmos: {
+                            900: '#0a0a0a',
+                            800: '#1a1a1a',
+                            700: '#2a2a2a',
+                            100: '#f5f5f5',
+                            50: '#fafafa',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
     <style>
         body {
-            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0a;
+            color: #f5f5f5;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        ::selection {
+            background-color: #f5f5f5;
+            color: #0a0a0a;
+        }
+        .bento-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at 50% 0%, rgba(255,255,255,0.08) 0%, rgba(10,10,10,0) 50%);
         }
     </style>
 </head>
 
-<body class="bg-slate-50 text-slate-900 leading-tight">
-    <section class="relative h-screen flex items-center justify-center text-center text-white overflow-hidden">
-        <!-- Dynamic Hero Image -->
-        <div class="absolute inset-0 z-0">
-            <img src="https://scontent-lga3-1.xx.fbcdn.net/v/t39.30808-6/472792233_564151349950059_2725921642579880798_n.jpg?stp=dst-jpg_s960x960_tt6&_nc_cat=111&ccb=1-7&_nc_sid=2a1932&_nc_ohc=atbNPXu9u8MQ7kNvwE5G4Nx&_nc_oc=Adm7KoDoIe_YHW6iAAT8MRLHDiVi8xqED4Wuu9mKozfySEwlWWrbOlzFQI4pYFEBJE8&_nc_zt=23&_nc_ht=scontent-lga3-1.xx&_nc_gid=80l-b5do7q6pAK5QlefF5g&_nc_ss=8&oh=00_AfzBHfgLbMNxdzqGlmDbH7HkAGkYsJ-6qOW9uk2WHsDA6Q&oe=69BE0118" alt="Hero Background" class="w-full h-full object-cover">
-            <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm"></div>
+<body class="min-h-screen flex flex-col font-sans selection:bg-white selection:text-black">
+    <!-- Navbar -->
+    <nav class="w-full fixed top-0 z-50 flex justify-between items-center px-6 py-6 md:px-12 backdrop-blur-md bg-cosmos-900/60 border-b border-white/5">
+        <div class="text-xl font-serif italic tracking-wide font-medium">Uyayi sa Baybay</div>
+        <div>
+            <a href="#booking" class="text-sm font-medium bg-white text-black px-5 py-2.5 rounded-full hover:bg-gray-200 transition-colors">Get Started &rarr;</a>
         </div>
+    </nav>
 
-        <div class="relative z-10 max-w-4xl mx-auto px-6">
-            <span
-                class="bg-blue-600/20 text-blue-400 border border-blue-500/30 px-4 py-1 rounded-full text-sm font-bold tracking-wide uppercase backdrop-blur-md">Exclusive
-                to Aborlan</span>
-            <h1 class="mt-6 text-5xl md:text-7xl font-black tracking-tight">The Only Beachfront Escape in Aborlan with Guaranteed Instant 24/7 Reservations</h1>
-            <p class="mt-6 text-xl md:text-2xl text-slate-600 max-w-2xl mx-auto">Stop waiting for text replies and start packing—secure your seaside sanctuary instantly without the endless phone tag or manual inquiries.</p>
-            <div class="mt-10">
-                <a href="#booking"
-                    class="bg-blue-600 text-white px-8 py-4 rounded-xl text-xl font-bold hover:bg-blue-700 transition-all shadow-xl inline-block">Reserve Your Beachfront Stay Instantly</a>
-                <p class="mt-4 text-sm text-slate-400 font-medium tracking-tight">Only 4 Beachfront Cottages Remaining for This Upcoming Weekend</p>
+    <!-- Main Content -->
+    <main class="flex-grow pt-32 pb-20 px-6 md:px-12 flex flex-col items-center hero-gradient">
+        
+        <!-- Hero Section -->
+        <header class="text-center max-w-4xl mx-auto mt-10 md:mt-20 mb-24">
+            <span class="inline-block py-1 px-3 rounded-full border border-white/10 text-xs font-medium tracking-widest uppercase text-gray-400 mb-6 bg-white/5">
+                Exclusive to Aborlan
+            </span>
+            <h1 class="text-5xl md:text-7xl font-serif leading-tight md:leading-[1.1] tracking-tight mb-8">
+                The Only Beach & Campground in Aborlan with Instant 24/7 Guaranteed Booking
+            </h1>
+            <p class="text-lg md:text-xl text-gray-400 font-sans max-w-2xl mx-auto leading-relaxed">
+                Stop waiting for a text back. Lock in your beach getaway and secure your spot in seconds, even while you sleep.
+            </p>
+            <div class="mt-12 flex flex-col items-center gap-4">
+                <a href="#booking" class="bg-white text-black px-8 py-4 rounded-full text-lg font-medium hover:scale-105 transition-transform duration-300">
+                    Claim Your Beach Spot Now
+                </a>
+                <span class="text-xs text-gray-500 font-medium tracking-wide">Only 5 Beachfront Cottages Remaining for This Weekend</span>
             </div>
-    </section>
-    <section class="bg-white border-y border-slate-200 py-20">
-        <div class="max-w-4xl mx-auto px-6">
-            <h2 class="text-3xl font-black text-center mb-12">How We Guarantee Your Success</h2>
-            <div class="grid md:grid-cols-2 gap-8">
-                <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100">
-                    <h3 class="text-xl font-bold mb-4 text-blue-600">01. Live-Sync Availability Guarantee</h3>
-                    <p class="text-slate-600 leading-relaxed">No more 'checking the logbook' or double-bookings. Our real-time system ensures that if it's available online, your spot is 100% locked in the second you click.</p>
-                </div>
-                <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100">
-                    <h3 class="text-xl font-bold mb-4 text-blue-600">02. 60-Second Mobile Checkout</h3>
-                    <p class="text-slate-600 leading-relaxed">Skip the manual bank transfers and SMS receipts. Use our secure mobile-first payment portal to finalize your booking in three taps and receive your digital entry pass immediately.</p>
+        </header>
+
+        <!-- Bento Grid Section -->
+        <section class="w-full max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-6 mb-32">
+            
+            <!-- Large Hero Image Card -->
+            <div class="md:col-span-8 bento-card rounded-3xl overflow-hidden min-h-[400px] relative group h-[500px]">
+                <img src="https://scontent-atl3-3.xx.fbcdn.net/v/t39.30808-6/472792233_564151349950059_2725921642579880798_n.jpg?_nc_cat=111&ccb=1-7&_nc_sid=2a1932&_nc_ohc=atbNPXu9u8MQ7kNvwGLixHE&_nc_oc=AdmRyTaogIwT0zfSVLDj7zm6CYpMaAbfwwiZ_77xqHxRl6r3KmO3k2mq61c7iiaoYxI&_nc_zt=23&_nc_ht=scontent-atl3-3.xx&_nc_gid=lA-zuILypI5RTxsKR9ipJQ&_nc_ss=8&oh=00_AfwMj2Za1WXTdrskR-sQKNMR7Y0jDDzUfRZp0sPMOHMbcw&oe=69BE0118" alt="Hero" class="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-700 group-hover:scale-105 transform">
+                <div class="absolute inset-0 bg-gradient-to-t from-cosmos-900/80 via-transparent to-transparent"></div>
+                <div class="absolute bottom-8 left-8 right-8">
+                    <p class="text-sm font-medium tracking-widest uppercase text-white/70 mb-2">The Experience</p>
+                    <h2 class="text-3xl font-serif text-white">Uyayi sa Baybay</h2>
                 </div>
             </div>
-        </div>
-    </section>
-    <section id="booking" class="max-w-2xl mx-auto px-6 py-20">
-        <div class="bg-slate-900 rounded-3xl p-10 text-white shadow-2xl">
-            <h2 class="text-3xl font-black mb-4">Secure Your Trade the stress of manual planning for the sound of the waves with Aborlan’s most seamless and reliable vacation experience.</h2>
-            <p class="text-slate-400 mb-8">Enter your details below. Our AI intake agent will prioritize your request
-                immediately.</p>
-            <form action="#" class="space-y-4">
-                <input type="text" placeholder="Full Name"
-                    class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500">
-                <input type="email" placeholder="Work Email"
-                    class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500">
-                <button type="submit"
-                    class="w-full bg-blue-600 py-4 rounded-lg font-bold text-lg hover:bg-blue-500 transition-colors">Start
-                    Your Transformation</button>
+
+            <!-- Side Cards -->
+            <div class="md:col-span-4 flex flex-col gap-6">
+                <div class="bento-card rounded-3xl p-8 flex-1 flex flex-col justify-center relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full blur-3xl -mr-10 -mt-10 transition-all duration-500 group-hover:bg-white/10"></div>
+                    <span class="text-gray-500 text-sm font-semibold mb-3 tracking-wider">01</span>
+                    <h3 class="text-2xl font-serif mb-3 text-white">Guaranteed Reservation Confirmation</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Eliminate the uncertainty of manual SMS. Our automated system secures your deposit and sends an instant receipt, so your cottage or tent spot is 100% locked in the moment you decide.</p>
+                </div>
+                
+                <div class="bento-card rounded-3xl p-8 flex-1 flex flex-col justify-center relative overflow-hidden group">
+                    <div class="absolute bottom-0 left-0 w-32 h-32 bg-white/5 rounded-full blur-3xl -ml-10 -mb-10 transition-all duration-500 group-hover:bg-white/10"></div>
+                    <span class="text-gray-500 text-sm font-semibold mb-3 tracking-wider">02</span>
+                    <h3 class="text-2xl font-serif mb-3 text-white">60-Second Mobile Booking</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Skip the endless phone calls and back-and-forth messages. Book your entire Aborlan escape from your phone in under a minute—any time of day or night.</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Booking/CTA Section -->
+        <section id="booking" class="w-full max-w-3xl mx-auto text-center mb-20">
+            <h2 class="text-4xl md:text-5xl font-serif mb-6">Stress-free relaxation under the stars, knowing your perfect Aborlan getaway is fully secured and waiting for you.</h2>
+            <p class="text-gray-400 mb-10 max-w-xl mx-auto">Join the exclusive list of clients who have transformed their experience. Secure your spot today.</p>
+            
+            <form action="#" class="max-w-md mx-auto space-y-4 text-left">
+                <div>
+                    <input type="text" placeholder="Your Name" class="w-full bg-cosmos-800/50 border border-white/10 rounded-xl px-5 py-4 text-white focus:outline-none focus:border-white/30 transition-colors placeholder:text-gray-600">
+                </div>
+                <div>
+                    <input type="email" placeholder="Email Address" class="w-full bg-cosmos-800/50 border border-white/10 rounded-xl px-5 py-4 text-white focus:outline-none focus:border-white/30 transition-colors placeholder:text-gray-600">
+                </div>
+                <button type="submit" class="w-full bg-white text-black py-4 rounded-xl font-medium text-lg hover:bg-gray-200 transition-colors mt-2">
+                    Submit Request
+                </button>
             </form>
-        </div>
-    </section>
-    <footer class="py-12 text-center text-slate-400 text-sm font-medium">
-        <p>Â© 2026 Uyayi sa Baybay. Industrial Precision. 99.5% System Assurance.</p>
-    </footer>
-</body>
+        </section>
 
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full border-t border-white/10 py-8 text-center bg-cosmos-900">
+        <p class="text-gray-600 text-sm font-sans tracking-wide">
+            Â© 2026 Uyayi sa Baybay. Taste isn't born. It's built.
+        </p>
+    </footer>
+
+</body>
 </html>
